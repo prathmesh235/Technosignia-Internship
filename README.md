@@ -2,7 +2,7 @@
 
 > A record of my learning, daily tasks, and projects during the **Java Full Stack Development Internship** at **Technosignia**.
 
-## About the Internship
+## About the Internship.
 
 | | |
 |---|---|
@@ -18,7 +18,7 @@
 - Learn database design and SQL
 - Develop backend applications with Spring Boot and REST APIs
 - Build responsive frontends with HTML, CSS, JavaScript, and React
-- Complete an end-to-end full stack project.
+- Complete an end-to-end full stack project
 
 ## Tech Stack
 
