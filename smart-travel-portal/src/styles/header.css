@@ -1,0 +1,11 @@
+.site-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:12px 5vw;background:#10283b;position:sticky;top:0;z-index:5}
+.brand{color:#fff;font-weight:700;font-size:1.25rem;text-decoration:none}
+.site-header nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.site-header nav a{color:#dbe9ee;text-decoration:none;padding:6px 12px;border-radius:999px}
+.site-header nav a:hover{background:rgba(255,255,255,.12)}
+.site-header nav a.active{background:var(--sun);color:#10283b;font-weight:600}
+.badge{display:inline-block;margin-left:6px;min-width:1.4em;text-align:center;background:#fff;color:#10283b;border-radius:999px;font-size:.75rem;padding:0 6px}
+.menu-btn{display:none;background:transparent;color:#fff;border:1px solid #fff;border-radius:8px;padding:8px 14px;font:inherit}
+.theme-btn{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer}
+.site-footer{padding:20px 5vw;background:var(--surface);border-top:1px solid var(--line);text-align:center}
+.site-footer nav{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}

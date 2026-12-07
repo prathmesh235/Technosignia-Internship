@@ -1,67 +1,122 @@
-
 [
   {
     "id": 1,
-    "name": "Jaipur Heritage Tour",
-    "tagline": "Explore royal palaces and historic forts.",
-    "price": 12000,
-    "days": 3,
-    "includes": ["Hotel Accommodation", "Daily Breakfast", "Local Sightseeing", "Tour Guide"]
+    "title": "Goa Beach Escape",
+    "destinationId": 1,
+    "days": 4,
+    "price": 16999,
+    "includes": [
+      "Beach resort stay",
+      "Breakfast daily",
+      "Airport transfers",
+      "Sunset cruise"
+    ],
+    "itinerary": [
+      "Arrive and relax",
+      "North Goa beaches",
+      "South Goa and old town",
+      "Departure"
+    ]
   },
   {
     "id": 2,
-    "name": "Kerala Nature Escape",
-    "tagline": "Experience backwaters and beautiful green hills.",
-    "price": 19500,
+    "title": "Manali Snow Adventure",
+    "destinationId": 2,
     "days": 5,
-    "includes": ["Hotel Accommodation", "Houseboat Stay", "Breakfast", "Sightseeing"]
+    "price": 21999,
+    "includes": [
+      "Hotel stay",
+      "Breakfast and dinner",
+      "Solang Valley activities",
+      "Taxi for sightseeing"
+    ],
+    "itinerary": [
+      "Arrival",
+      "Solang Valley",
+      "Atal Tunnel day trip",
+      "Old Manali",
+      "Departure"
+    ]
   },
   {
     "id": 3,
-    "name": "Goa Beach Holiday",
-    "tagline": "Enjoy beaches, water sports and nightlife.",
-    "price": 14500,
-    "days": 4,
-    "includes": ["Beach Resort", "Breakfast", "Airport Transfers", "Water Sports"]
+    "title": "Royal Jaipur Weekend",
+    "destinationId": 3,
+    "days": 3,
+    "price": 13999,
+    "includes": [
+      "Heritage hotel",
+      "Guided fort tour",
+      "Breakfast daily",
+      "City taxi"
+    ],
+    "itinerary": [
+      "Amer Fort",
+      "City Palace and bazaars",
+      "Departure"
+    ]
   },
   {
     "id": 4,
-    "name": "Ladakh Adventure Trip",
-    "tagline": "Discover mountains, lakes and monasteries.",
-    "price": 32000,
-    "days": 6,
-    "includes": ["Hotel Accommodation", "Transportation", "Breakfast", "Local Guide"]
+    "title": "Kerala Houseboat Retreat",
+    "destinationId": 4,
+    "days": 5,
+    "price": 24999,
+    "includes": [
+      "Houseboat night",
+      "Beach resort",
+      "All meals on boat",
+      "Ayurvedic spa session"
+    ],
+    "itinerary": [
+      "Arrival at Kochi",
+      "Alleppey backwaters",
+      "Kumarakom",
+      "Beach day",
+      "Departure"
+    ]
   },
   {
     "id": 5,
-    "name": "Manali Mountain Tour",
-    "tagline": "Experience snow mountains and adventure activities.",
-    "price": 18500,
-    "days": 5,
-    "includes": ["Hotel Accommodation", "Breakfast", "Sightseeing", "Adventure Activities"]
+    "title": "Bali Island Explorer",
+    "destinationId": 5,
+    "days": 6,
+    "price": 64999,
+    "includes": [
+      "Villa stay",
+      "Breakfast daily",
+      "Temple tour",
+      "Surf lesson"
+    ],
+    "itinerary": [
+      "Arrival",
+      "Ubud",
+      "Tegallalang",
+      "Uluwatu",
+      "Beach club",
+      "Departure"
+    ]
   },
   {
     "id": 6,
-    "name": "Munnar Hill Station Tour",
-    "tagline": "Relax among tea gardens and beautiful valleys.",
-    "price": 16000,
-    "days": 4,
-    "includes": ["Resort Stay", "Breakfast", "Local Sightseeing", "Transportation"]
-  },
-  {
-    "id": 7,
-    "name": "Bali International Tour",
-    "tagline": "Explore tropical beaches and beautiful temples.",
-    "price": 45000,
-    "days": 6,
-    "includes": ["Hotel Accommodation", "Breakfast", "Airport Transfers", "Sightseeing"]
-  },
-  {
-    "id": 8,
-    "name": "Paris International Tour",
-    "tagline": "Discover iconic landmarks and French culture.",
-    "price": 85000,
-    "days": 5,
-    "includes": ["Hotel Accommodation", "Breakfast", "City Tour", "Local Transportation"]
+    "title": "Ladakh Road Trip",
+    "destinationId": 8,
+    "days": 7,
+    "price": 38999,
+    "includes": [
+      "Camp and hotel stays",
+      "Breakfast and dinner",
+      "Permits",
+      "Support vehicle"
+    ],
+    "itinerary": [
+      "Leh",
+      "Nubra valley",
+      "Pangong lake",
+      "Monasteries",
+      "Khardung La",
+      "Leh",
+      "Departure"
+    ]
   }
 ]

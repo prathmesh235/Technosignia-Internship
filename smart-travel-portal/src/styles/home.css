@@ -1,0 +1,3 @@
+.hero{background:linear-gradient(135deg,#0e7c8a,#10283b);color:#fff;border-radius:16px;padding:clamp(24px,6vw,64px);margin-bottom:28px}
+.hero h1{color:#fff;max-width:18ch}
+.hero .lead{color:#e8f4f6}

@@ -1,15 +1,16 @@
 import { useSearchParams } from "react-router-dom";
-import InquiryForm from "../components/InquiryForm.jsx";
+import destinations from "../data/destinations.json";
+import InquiryForm from "../components/InquiryForm";
 
 export default function Contact() {
   const [params] = useSearchParams();
-  const destination = params.get("destination") || "";
-
+  const dest = params.get("dest");
+  const initial = destinations.some(d => String(d.id) === dest) ? dest : "";
   return (
-    <section className="section narrow">
-      <h2>Travel inquiry</h2>
-      <p className="muted">Tell us where you want to go. This form is frontend-only and nothing is sent to a server.</p>
-      <InquiryForm key={destination || "none"} defaultDestination={destination} />
-    </section>
+    <>
+      <h1>Plan a trip</h1>
+      <p className="lead">Tell us where and when. Your inquiry is saved in this browser.</p>
+      <InquiryForm key={initial} initialDestination={initial} />
+    </>
   );
 }

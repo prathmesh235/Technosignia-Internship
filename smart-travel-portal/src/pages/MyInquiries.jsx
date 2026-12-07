@@ -1,30 +1,32 @@
 import { Link } from "react-router-dom";
-import useLocalStorage from "../utils/useLocalStorage.js";
+import destinations from "../data/destinations.json";
+import useLocalStorage from "../utils/useLocalStorage";
 
 export default function MyInquiries() {
-  const [inquiries, setInquiries] = useLocalStorage("wanderly-inquiries", []);
-
+  const [inquiries, setInquiries] = useLocalStorage("stp_inquiries", [], Array.isArray);
+  const list = inquiries.filter(i => i && typeof i === "object");
+  const nameOf = id => destinations.find(d => String(d.id) === String(id))?.name || "Unknown";
   return (
-    <section className="section narrow">
-      <h2>My inquiries</h2>
-      {inquiries.length === 0 ? (
-        <p className="empty">You have not sent any inquiries yet. <Link to="/contact">Send your first inquiry</Link>.</p>
+    <>
+      <h1>My inquiries</h1>
+      {list.length === 0 ? (
+        <section className="empty">
+          <h2>No inquiries yet</h2>
+          <p>Send an inquiry from the Plan a trip page and it will appear here.</p>
+          <Link className="btn" to="/contact">Plan a trip</Link>
+        </section>
       ) : (
-        <>
-          <ul className="review-list">
-            {inquiries.map((q) => (
-              <li key={q.id}>
-                <h3>{q.destinationName}</h3>
-                <p className="muted">Sent {q.createdAt}</p>
-                <p>{q.travelers} traveler(s) on {q.date}</p>
-                <p>{q.message}</p>
-                <button className="btn ghost small" onClick={() => setInquiries(inquiries.filter((x) => x.id !== q.id))}>Delete</button>
-              </li>
-            ))}
-          </ul>
-          <p><button className="btn ghost" onClick={() => setInquiries([])}>Clear all</button></p>
-        </>
+        <ul className="inquiry-list">
+          {list.map(i => (
+            <li key={i.id} className="card"><div className="card-body">
+              <h3>{nameOf(i.destination)} for {i.guests} guest(s)</h3>
+              <p className="meta">{i.name} &middot; {i.email} &middot; travel date {i.date}</p>
+              <p>{i.message}</p>
+              <button type="button" className="btn secondary" onClick={() => setInquiries(list.filter(x => x.id !== i.id))}>Delete</button>
+            </div></li>
+          ))}
+        </ul>
       )}
-    </section>
+    </>
   );
 }

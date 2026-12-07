@@ -1,0 +1,9 @@
+@media (max-width:900px){.filters{grid-template-columns:1fr 1fr}.two-col{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .menu-btn{display:block}
+  .site-header nav{display:none;width:100%;flex-direction:column;align-items:stretch}
+  .site-header nav.open{display:flex}
+  .filters{grid-template-columns:1fr}
+  .btn,.fav,.theme-btn,.menu-btn,input,select{min-height:44px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
