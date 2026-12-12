@@ -1,3 +1,349 @@
-.hero{background:linear-gradient(135deg,#0e7c8a,#10283b);color:#fff;border-radius:16px;padding:clamp(24px,6vw,64px);margin-bottom:28px}
-.hero h1{color:#fff;max-width:18ch}
-.hero .lead{color:#e8f4f6}
+/* Home Page */
+.home {
+  width: 100%;
+  min-height: 70vh;
+}
+
+.home-container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.home h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+.home p {
+  line-height: 1.7;
+}
+
+.hero {
+  width: 100%;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-content {
+  max-width: 700px;
+  text-align: center;
+  padding: 30px;
+}
+
+.hero-content h1 {
+  margin-bottom: 15px;
+}
+
+.hero-content p {
+  margin-bottom: 25px;
+}
+
+.destination-grid,
+.packages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+}
+
+/* ================================
+   DESTINATION DETAILS PAGE
+================================ */
+
+.destination-hero {
+  width: 100%;
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 30px;
+}
+
+.destination-hero-overlay {
+  width: 100%;
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+  padding: 50px;
+  background: linear-gradient(
+    90deg,
+    rgba(16, 47, 80, 0.92),
+    rgba(16, 47, 80, 0.65),
+    rgba(16, 47, 80, 0.12)
+  );
+}
+
+.destination-hero-content {
+  max-width: 650px;
+  color: #FFFFFF !important;
+}
+
+.destination-hero-content h1 {
+  color: #FFFFFF !important;
+  font-size: 3rem;
+  font-weight: 800;
+  margin: 15px 0;
+}
+
+.destination-hero-content p {
+  color: #FFFFFF !important;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.destination-category {
+  display: inline-block;
+  color: #FFFFFF;
+  background: #F97316;
+  padding: 7px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.destination-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin: 20px 0;
+  color: #FFFFFF;
+}
+
+.destination-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.destination-content {
+  width: 100%;
+}
+
+.destination-heading {
+  color: #102F50;
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.destination-section {
+  margin: 30px 0;
+}
+
+.destination-section h2 {
+  color: #102F50;
+  margin-bottom: 18px;
+}
+
+.destination-itinerary {
+  background: #FFFFFF;
+  padding: 22px;
+  border-radius: 12px;
+  border: 1px solid #E7DED2;
+  line-height: 1.9;
+}
+
+.destination-reviews {
+  margin: 35px 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .destination-hero,
+  .destination-hero-overlay {
+    min-height: 380px;
+  }
+
+  .destination-hero-overlay {
+    padding: 25px;
+  }
+
+  .destination-hero-content h1 {
+    font-size: 2.2rem;
+  }
+
+  .destination-meta {
+    gap: 10px;
+  }
+
+  .destination-actions {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .destination-hero,
+  .destination-hero-overlay {
+    min-height: 350px;
+  }
+
+  .destination-hero-overlay {
+    padding: 18px;
+  }
+
+  .destination-hero-content h1 {
+    font-size: 1.8rem;
+  }
+}
+
+/* =====================================
+   DESTINATION DETAILS - FINAL POLISH
+===================================== */
+
+/* Hero section */
+.destination-hero {
+  min-height: 440px;
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(16, 47, 80, 0.16);
+}
+
+.destination-hero-overlay {
+  min-height: 440px;
+  background: linear-gradient(
+    90deg,
+    rgba(10, 39, 68, 0.92) 0%,
+    rgba(10, 39, 68, 0.68) 48%,
+    rgba(10, 39, 68, 0.12) 100%
+  );
+}
+
+.destination-hero-content h1 {
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  letter-spacing: -1px;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+}
+
+.destination-hero-content p {
+  font-size: 1.08rem;
+}
+
+/* Hero buttons */
+.destination-actions a,
+.destination-actions button {
+  min-height: 44px;
+  padding: 11px 20px;
+  border-radius: 9px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.destination-actions a:not(:first-child),
+.destination-actions button {
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.8) !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+}
+
+.destination-actions a:first-child {
+  color: #FFFFFF !important;
+  background: #F97316 !important;
+  border: 1px solid #F97316 !important;
+}
+
+.destination-actions a:hover,
+.destination-actions button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.2);
+}
+
+/* Page headings */
+.destination-heading {
+  font-size: 2rem;
+  letter-spacing: -0.5px;
+  margin-bottom: 24px;
+}
+
+.destination-section h2 {
+  font-size: 1.45rem;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+/* Content cards */
+.destination-content .info-box,
+.destination-content .destination-itinerary {
+  border: 1px solid #E6EAF0;
+  border-radius: 13px;
+  box-shadow: 0 4px 14px rgba(16, 47, 80, 0.045);
+  transition: box-shadow 0.25s ease;
+}
+
+.destination-content .info-box:hover,
+.destination-content .destination-itinerary:hover {
+  box-shadow: 0 8px 22px rgba(16, 47, 80, 0.09);
+}
+
+/* Itinerary spacing */
+.destination-itinerary {
+  padding: 24px 28px;
+  line-height: 2.1;
+}
+
+.destination-itinerary strong {
+  color: #102F50;
+  margin-right: 6px;
+}
+
+/* Reviews form */
+.destination-reviews {
+  padding-top: 10px;
+}
+
+.destination-reviews input,
+.destination-reviews select,
+.destination-reviews textarea {
+  border: 1px solid #D8E1EA;
+  border-radius: 9px;
+  padding: 12px 14px;
+  background: #FFFFFF;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.destination-reviews input:focus,
+.destination-reviews select:focus,
+.destination-reviews textarea:focus {
+  outline: none;
+  border-color: #0878B9;
+  box-shadow: 0 0 0 3px rgba(8, 120, 185, 0.12);
+}
+
+.destination-reviews button {
+  border-radius: 9px;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.destination-reviews button:hover {
+  background: #EA580C;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .destination-hero,
+  .destination-hero-overlay {
+    min-height: 380px;
+  }
+
+  .destination-hero-overlay {
+    padding: 25px;
+  }
+
+  .destination-actions a,
+  .destination-actions button {
+    padding: 10px 14px;
+  }
+
+  .destination-heading {
+    font-size: 1.7rem;
+  }
+}

@@ -1,18 +1,27 @@
 import { Link } from "react-router-dom";
 import destinations from "../data/destinations.json";
-import DestinationList from "../components/DestinationList";
+import packages from "../data/packages.json";
+import DestinationList from "../components/DestinationList.jsx";
+import PackageCard from "../components/PackageCard.jsx";
 
 export default function Home() {
-  const top = [...destinations].sort((a, b) => b.rating - a.rating).slice(0, 3);
   return (
     <>
       <section className="hero">
-        <h1>Find the trip that fits your week</h1>
-        <p className="lead">Browse {destinations.length} destinations, filter by budget and style, and keep a shortlist for later.</p>
-        <Link className="btn" to="/destinations">Browse destinations</Link>
+        <h1>Find your next trip and send an inquiry in minutes.</h1>
+        <p>Browse destinations, compare tour packages and save the places you like.</p>
+        <Link className="btn" to="/destinations">Explore destinations</Link>
       </section>
-      <h2>Top rated</h2>
-      <DestinationList items={top} />
+      <section className="section">
+        <h2>Popular destinations</h2>
+        <DestinationList destinations={destinations.slice(0, 3)} />
+      </section>
+      <section className="section alt">
+        <h2>Tour packages</h2>
+        <div className="grid">
+          {packages.map((p) => <PackageCard key={p.id} pack={p} />)}
+        </div>
+      </section>
     </>
   );
 }

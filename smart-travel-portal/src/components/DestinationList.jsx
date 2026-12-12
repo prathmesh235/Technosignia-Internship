@@ -1,6 +1,10 @@
-import DestinationCard from "./DestinationCard";
+import DestinationCard from "./DestinationCard.jsx";
 
-export default function DestinationList({ items, emptyText = "No destinations match your search. Try different words or reset the filters." }) {
-  if (items.length === 0) return <p className="empty">{emptyText}</p>;
-  return <ul className="grid">{items.map(d => <DestinationCard key={d.id} destination={d} />)}</ul>;
+export default function DestinationList({ destinations, emptyMessage = "No destinations found." }) {
+  if (destinations.length === 0) return <p className="empty">{emptyMessage}</p>;
+  return (
+    <div className="grid">
+      {destinations.map((d) => <DestinationCard key={d.id} destination={d} />)}
+    </div>
+  );
 }

@@ -1,18 +1,14 @@
 import { Link } from "react-router-dom";
-import destinations from "../data/destinations.json";
-import { getImage, onImageError, formatPrice } from "../utils/images";
+import { formatPrice } from "../utils/images.js";
 
-export default function PackageCard({ pkg }) {
-  const dest = destinations.find(d => d.id === pkg.destinationId);
+export default function PackageCard({ pack }) {
   return (
-    <li className="card">
-      <img src={getImage(dest?.image)} alt={dest ? dest.name : pkg.title} loading="lazy" onError={onImageError} />
-      <div className="card-body">
-        <h3>{pkg.title}</h3>
-        <p className="meta">{pkg.days} days &middot; {dest ? dest.name : "Multiple places"}</p>
-        <p>{formatPrice(pkg.price)} <small>per person</small></p>
-        <div className="actions"><Link className="btn secondary" to={`/packages/${pkg.id}`}>View package</Link></div>
-      </div>
-    </li>
+    <article className="card card-body">
+      <h3>{pack.name}</h3>
+      <p className="muted">{pack.tagline}</p>
+      <p className="price">{formatPrice(pack.price)} <span className="muted">/ {pack.days} days</span></p>
+      <ul>{pack.includes.map((item) => <li key={item}>{item}</li>)}</ul>
+      <Link className="btn solid" to="/contact">Enquire about this package</Link>
+    </article>
   );
 }

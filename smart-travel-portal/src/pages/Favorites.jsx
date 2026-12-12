@@ -1,21 +1,20 @@
 import { Link } from "react-router-dom";
 import destinations from "../data/destinations.json";
-import { useFavorites } from "../context/FavoritesContext";
-import DestinationList from "../components/DestinationList";
+import { useFavorites } from "../context/FavoritesContext.jsx";
+import DestinationList from "../components/DestinationList.jsx";
 
 export default function Favorites() {
   const { favorites } = useFavorites();
-  const items = favorites.map(id => destinations.find(d => d.id === id)).filter(Boolean);
+  const saved = destinations.filter((d) => favorites.includes(d.id));
+
   return (
-    <>
-      <h1>Favorites</h1>
-      {items.length === 0 ? (
-        <section className="empty">
-          <h2>No favorites yet</h2>
-          <p>Save a destination and it will show up here, even after you refresh.</p>
-          <Link className="btn" to="/destinations">Browse destinations</Link>
-        </section>
-      ) : <DestinationList items={items} />}
-    </>
+    <section className="section">
+      <h2>Your favorites</h2>
+      {saved.length === 0 ? (
+        <p className="empty">You have not saved any places yet. <Link to="/destinations">Browse destinations</Link> and tap Save.</p>
+      ) : (
+        <DestinationList destinations={saved} />
+      )}
+    </section>
   );
 }
