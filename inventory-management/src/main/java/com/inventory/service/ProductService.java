@@ -236,7 +236,8 @@ public class ProductService {
             product.setSupplier(supplier);
         }
 
-        return mapToResponse(productRepository.save(product));
+        // Flush changes before creating response DTO
+        return mapToResponse(productRepository.saveAndFlush(product));
     }
 
     // Delete Product By ID
