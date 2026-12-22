@@ -2,7 +2,7 @@
 
 > A record of my learning, daily tasks, and projects during the **Java Full Stack Development Internship** at **Technosignia**.
 
-## About the Internship.
+## About the Internship
 
 | | |
 |---|---|
@@ -12,7 +12,7 @@
 | **Duration** | 3 Month's |
 | **Mentor** |  Ms.Sakshi Suryawanshi |
 
-## Objectives
+## Objectives.
 
 - Build a strong base in Core Java and OOP concepts
 - Learn database design and SQL
