@@ -34,8 +34,7 @@ public class ProductService {
     // Create Product
     @Transactional
     public ProductResponseDTO createProduct(ProductRequestDTO request) {
-
-        String sku = request.getSku().trim();
+String sku = request.getSku().trim();
         String name = request.getName().trim();
 
         if (productRepository.existsBySku(sku)) {
@@ -136,9 +135,14 @@ public class ProductService {
     @Transactional
     public ProductResponseDTO updateProduct(Long id, ProductRequestDTO request) {
 
-        Product product = productRepository.findById(id)
+        Product product = productRepository.findByIdForUpdate(id)
                 .orElseThrow(() -> new EntityNotFoundException(
                         "Product not found with ID: " + id));
+
+        if (!request.getQuantity().equals(product.getQuantity())) {
+            throw new IllegalArgumentException(
+                    "Product quantity cannot be changed using PUT. Use Stock Movement API.");
+        }
 
         String sku = request.getSku().trim();
         String name = request.getName().trim();
@@ -163,7 +167,6 @@ public class ProductService {
         product.setName(name);
         product.setSku(sku);
         product.setPrice(request.getPrice());
-        product.setQuantity(request.getQuantity());
         product.setMinimumStock(request.getMinimumStock());
         product.setCategory(category);
         product.setSupplier(supplier);
@@ -175,9 +178,14 @@ public class ProductService {
     @Transactional
     public ProductResponseDTO patchProduct(Long id, ProductPatchDTO request) {
 
-        Product product = productRepository.findById(id)
+        Product product = productRepository.findByIdForUpdate(id)
                 .orElseThrow(() -> new EntityNotFoundException(
                         "Product not found with ID: " + id));
+
+        if (request.getQuantity() != null) {
+            throw new IllegalArgumentException(
+                    "Product quantity cannot be changed using PATCH. Use Stock Movement API.");
+        }
 
         if (request.getName() != null) {
             String name = request.getName().trim();
@@ -191,7 +199,8 @@ public class ProductService {
         }
 
         if (request.getSku() != null) {
-            String sku = request.getSku().trim();
+
+        String sku = request.getSku().trim();
 
             if (sku.isEmpty()) {
                 throw new IllegalArgumentException(
@@ -209,12 +218,7 @@ public class ProductService {
         if (request.getPrice() != null) {
             product.setPrice(request.getPrice());
         }
-
-        if (request.getQuantity() != null) {
-            product.setQuantity(request.getQuantity());
-        }
-
-        if (request.getMinimumStock() != null) {
+if (request.getMinimumStock() != null) {
             product.setMinimumStock(request.getMinimumStock());
         }
 

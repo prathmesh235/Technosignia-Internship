@@ -34,7 +34,7 @@ public class StockMovementService {
                     "Quantity must be greater than zero");
         }
 
-        Product product = productRepository.findById(request.getProductId())
+        Product product = productRepository.findByIdForUpdate(request.getProductId())
                 .orElseThrow(() -> new EntityNotFoundException(
                         "Product not found with ID: " + request.getProductId()));
 
