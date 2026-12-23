@@ -1,8 +1,10 @@
+
 package com.inventory.service;
 
 import java.util.List;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.inventory.dto.SupplierRequestDTO;
 import com.inventory.dto.SupplierResponseDTO;
@@ -14,6 +16,7 @@ import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 
 @Service
+@Transactional
 @RequiredArgsConstructor
 public class SupplierService {
 
@@ -26,7 +29,8 @@ public class SupplierService {
         String email = normalizeEmail(request.getEmail());
 
         if (email != null && supplierRepository.existsByEmail(email)) {
-            throw new IllegalArgumentException("Supplier email already exists: " + email);
+            throw new IllegalArgumentException(
+                    "Supplier email already exists: " + email);
         }
 
         Supplier supplier = new Supplier();
@@ -40,6 +44,7 @@ public class SupplierService {
     }
 
     // Get All Suppliers
+    @Transactional(readOnly = true)
     public List<SupplierResponseDTO> getAllSuppliers() {
 
         return supplierRepository.findAll()
@@ -49,6 +54,7 @@ public class SupplierService {
     }
 
     // Get Supplier By ID
+    @Transactional(readOnly = true)
     public SupplierResponseDTO getSupplierById(Long id) {
 
         Supplier supplier = supplierRepository.findById(id)
@@ -59,7 +65,8 @@ public class SupplierService {
     }
 
     // Update Supplier
-    public SupplierResponseDTO updateSupplier(Long id, SupplierRequestDTO request) {
+    public SupplierResponseDTO updateSupplier(
+            Long id, SupplierRequestDTO request) {
 
         Supplier supplier = supplierRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException(

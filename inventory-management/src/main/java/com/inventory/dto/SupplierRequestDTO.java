@@ -1,7 +1,9 @@
+
 package com.inventory.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 import lombok.Getter;
@@ -19,7 +21,10 @@ public class SupplierRequestDTO {
     @Size(max = 150, message = "Email cannot exceed 150 characters")
     private String email;
 
-    @Size(max = 15, message = "Phone cannot exceed 15 characters")
+    @Pattern(
+        regexp = "^(\\+?[0-9]{7,15})?$",
+        message = "Phone must contain 7 to 15 digits with optional + prefix"
+    )
     private String phone;
 
     @Size(max = 300, message = "Address cannot exceed 300 characters")
