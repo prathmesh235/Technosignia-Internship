@@ -30,6 +30,7 @@ const navigation = [
 ];
 
 function Dashboard() {
+    const user = JSON.parse(localStorage.getItem('user') || '{}');
     const [dashboard, setDashboard] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
@@ -233,8 +234,8 @@ function Dashboard() {
                             <UserCircle size={34} />
 
                             <div>
-                                <strong>Admin</strong>
-                                <span>Administrator</span>
+                                <strong>{user.name || "User"}</strong>
+                                <span>{user.role || "USER"}</span>
                             </div>
                         </div>
 
