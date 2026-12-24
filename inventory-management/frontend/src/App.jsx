@@ -11,6 +11,7 @@ import Register from "./pages/auth/Register";
 import Dashboard from "./pages/dashboard/Dashboard";
 import Products from "./pages/products/Products";
 import Categories from "./pages/categories/Categories";
+import Suppliers from "./pages/suppliers/Suppliers";
 
 import "./App.css";
 
@@ -64,7 +65,7 @@ function App() {
 
                 <Route
                     path="/suppliers"
-                    element={<PagePlaceholder title="Suppliers" />}
+                    element={<Suppliers />}
                 />
 
                 <Route
@@ -84,5 +85,3 @@ function App() {
 }
 
 export default App;
-
-
