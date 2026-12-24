@@ -90,7 +90,7 @@ public class StockMovementService {
     @Transactional(readOnly = true)
     public List<StockMovementResponseDTO> getAllStockMovements() {
 
-        return stockMovementRepository.findAll()
+        return stockMovementRepository.findAllByOrderByCreatedAtDesc()
                 .stream()
                 .map(this::mapToResponse)
                 .toList();

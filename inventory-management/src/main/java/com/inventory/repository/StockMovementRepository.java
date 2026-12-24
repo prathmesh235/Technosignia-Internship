@@ -1,4 +1,3 @@
-
 package com.inventory.repository;
 
 import java.util.List;
@@ -13,6 +12,8 @@ public interface StockMovementRepository extends JpaRepository<StockMovement, Lo
     List<StockMovement> findByProduct_Id(Long productId);
 
     List<StockMovement> findByMovementType(StockMovementType movementType);
+
+    List<StockMovement> findAllByOrderByCreatedAtDesc();
 
     List<StockMovement> findByProduct_IdOrderByCreatedAtDesc(Long productId);
 }

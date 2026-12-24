@@ -1,4 +1,3 @@
-
 import {
     BrowserRouter,
     Routes,
@@ -12,6 +11,7 @@ import Dashboard from "./pages/dashboard/Dashboard";
 import Products from "./pages/products/Products";
 import Categories from "./pages/categories/Categories";
 import Suppliers from "./pages/suppliers/Suppliers";
+import Stock from "./pages/stock/Stock";
 
 import "./App.css";
 
@@ -70,7 +70,7 @@ function App() {
 
                 <Route
                     path="/stock"
-                    element={<PagePlaceholder title="Stock Management" />}
+                    element={<Stock />}
                 />
 
                 {/* 404 Page */}
