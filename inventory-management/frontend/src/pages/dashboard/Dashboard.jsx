@@ -15,6 +15,7 @@ import {
     AlertTriangle,
     Boxes,
     IndianRupee,
+    BarChart3,
 } from "lucide-react";
 
 import { NavLink } from "react-router-dom";
@@ -43,7 +44,6 @@ function Dashboard() {
             setError("");
 
             const response = await api.get("/dashboard");
-
             setDashboard(response.data);
         } catch (err) {
             console.error("Dashboard API Error:", err);
@@ -74,6 +74,7 @@ function Dashboard() {
         return formatNumber(value);
     };
 
+    // Statistics Cards
     const statistics = [
         {
             title: "Total Products",
@@ -90,10 +91,24 @@ function Dashboard() {
             color: "purple",
         },
         {
+            title: "Total Suppliers",
+            value: displayValue(dashboard?.totalSuppliers),
+            description: "Registered suppliers",
+            icon: Truck,
+            color: "blue",
+        },
+        {
             title: "Low Stock Items",
             value: displayValue(dashboard?.lowStockProducts),
             description: "Items need restocking",
             icon: AlertTriangle,
+            color: "orange",
+        },
+        {
+            title: "Out of Stock",
+            value: displayValue(dashboard?.outOfStockProducts),
+            description: "Products unavailable",
+            icon: Bell,
             color: "orange",
         },
         {
@@ -106,6 +121,38 @@ function Dashboard() {
             color: "green",
         },
     ];
+
+    // Product Stock Status
+    const healthyStockProducts = Math.max(
+        0,
+        (dashboard?.totalProducts ?? 0) -
+        (dashboard?.lowStockProducts ?? 0) -
+        (dashboard?.outOfStockProducts ?? 0)
+    );
+
+    // Stock Overview Chart Data
+    const stockData = [
+        {
+            label: "Healthy Stock Products",
+            value: healthyStockProducts,
+            color: "blue",
+        },
+        {
+            label: "Low Stock Products",
+            value: Math.max(0, dashboard?.lowStockProducts ?? 0),
+            color: "orange",
+        },
+        {
+            label: "Out of Stock Products",
+            value: Math.max(0, dashboard?.outOfStockProducts ?? 0),
+            color: "red",
+        },
+    ];
+
+    const maxStockValue = Math.max(
+        ...stockData.map((item) => item.value),
+        1
+    );
 
     return (
         <div className="dashboard-container">
@@ -242,9 +289,59 @@ function Dashboard() {
 
                     </div>
 
+                    {/* Stock Overview Chart */}
+                    <div className="dashboard-panel stock-overview-panel">
+
+                        <div className="panel-heading">
+                            <div>
+                                <h3>Stock Overview</h3>
+                                <p>Current product stock status</p>
+                            </div>
+
+                            <BarChart3 size={21} />
+                        </div>
+
+                        {loading ? (
+                            <div className="empty-state">
+                                <p>Loading stock overview...</p>
+                            </div>
+                        ) : (
+                            <div className="stock-chart">
+
+                                {stockData.map((item) => (
+                                    <div
+                                        className="stock-chart-row"
+                                        key={item.label}
+                                    >
+
+                                        <div className="stock-chart-info">
+                                            <span>{item.label}</span>
+                                            <strong>
+                                                {formatNumber(item.value)}
+                                            </strong>
+                                        </div>
+
+                                        <div className="stock-chart-track">
+                                            <div
+                                                className={`stock-chart-bar ${item.color}`}
+                                                style={{
+                                                    width: `${(item.value / maxStockValue) * 100}%`,
+                                                }}
+                                            />
+                                        </div>
+
+                                    </div>
+                                ))}
+
+                            </div>
+                        )}
+
+                    </div>
+
                     {/* Dashboard Panels */}
                     <div className="dashboard-panels">
 
+                        {/* Inventory Summary */}
                         <div className="dashboard-panel">
 
                             <div className="panel-heading">
@@ -288,6 +385,7 @@ function Dashboard() {
 
                         </div>
 
+                        {/* Stock Alerts */}
                         <div className="dashboard-panel">
 
                             <div className="panel-heading">
