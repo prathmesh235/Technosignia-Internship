@@ -16,7 +16,7 @@ services:
       start_period: 30s
 
   backend:
-    image: inventory-backend:day34
+    image: inventory-backend:day35
     container_name: inventory-backend
     restart: unless-stopped
     environment:
