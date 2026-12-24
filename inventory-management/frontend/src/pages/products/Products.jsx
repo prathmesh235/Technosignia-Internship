@@ -29,6 +29,10 @@ function Products() {
     const [suppliers, setSuppliers] = useState([]);
 
     const [search, setSearch] = useState("");
+    const [categoryFilter, setCategoryFilter] = useState("all");
+    const [stockFilter, setStockFilter] = useState("all");
+    const [currentPage, setCurrentPage] = useState(1);
+    const [itemsPerPage, setItemsPerPage] = useState(5);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
     const [success, setSuccess] = useState("");
@@ -41,6 +45,10 @@ function Products() {
     useEffect(() => {
         loadData();
     }, []);
+
+    useEffect(() => {
+        setCurrentPage(1);
+    }, [search, categoryFilter, stockFilter, itemsPerPage]);
 
     const loadData = async () => {
         try {
@@ -221,16 +229,37 @@ function Products() {
     };
 
     const filteredProducts = products.filter((product) => {
-        const keyword = search.toLowerCase();
+        const keyword = search.trim().toLowerCase();
 
-        return (
+        const matchesSearch =
+            !keyword ||
             product.name?.toLowerCase().includes(keyword) ||
             product.sku?.toLowerCase().includes(keyword) ||
             product.categoryName?.toLowerCase().includes(keyword) ||
-            product.supplierName?.toLowerCase().includes(keyword)
-        );
+            product.supplierName?.toLowerCase().includes(keyword);
+
+        const matchesCategory =
+            categoryFilter === "all" ||
+            String(product.categoryId) === categoryFilter;
+
+        const matchesStock =
+            stockFilter === "all" ||
+            getStockStatus(product).className === stockFilter;
+
+        return matchesSearch && matchesCategory && matchesStock;
     });
 
+    const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
+    const startIndex = (currentPage - 1) * itemsPerPage;
+    const endIndex = Math.min(startIndex + itemsPerPage, filteredProducts.length);
+    const paginatedProducts = filteredProducts.slice(startIndex, endIndex);
+    useEffect(() => {
+        if (totalPages > 0 && currentPage > totalPages) {
+            setCurrentPage(totalPages);
+        } else if (totalPages === 0 && currentPage !== 1) {
+            setCurrentPage(1);
+        }
+    }, [totalPages, currentPage]);
     const formatPrice = (price) =>
         new Intl.NumberFormat("en-IN", {
             style: "currency",
@@ -279,7 +308,56 @@ function Products() {
                     />
                 </div>
 
+                <select
+
+                    className="products-filter-select"
+
+                    value={categoryFilter}
+
+                    onChange={(e) => setCategoryFilter(e.target.value)}
+
+                >
+
+                    <option value="all">All Categories</option>
+
+                    {categories.map((category) => (
+
+                        <option key={category.id} value={String(category.id)}>
+
+                            {category.name}
+
+                        </option>
+
+                    ))}
+
+                </select>
+
+
+
+                <select
+
+                    className="products-filter-select"
+
+                    value={stockFilter}
+
+                    onChange={(e) => setStockFilter(e.target.value)}
+
+                >
+
+                    <option value="all">All Stock</option>
+
+                    <option value="in-stock">In Stock</option>
+
+                    <option value="low-stock">Low Stock</option>
+
+                    <option value="out-stock">Out of Stock</option>
+
+                </select>
+
+
+
                 <button
+
                     className="refresh-products-btn"
                     onClick={loadData}
                     disabled={loading}
@@ -330,7 +408,7 @@ function Products() {
                                 </td>
                             </tr>
                         ) : (
-                            filteredProducts.map((product) => {
+                            paginatedProducts.map((product) => {
                                 const status = getStockStatus(product);
 
                                 return (
@@ -385,6 +463,83 @@ function Products() {
                     </tbody>
                 </table>
             </div>
+
+            {!loading && filteredProducts.length > 0 && (
+
+                <div className="products-pagination">
+
+                    <div className="pagination-info">
+
+                        Showing {startIndex + 1}–{endIndex} of {filteredProducts.length} products
+
+                    </div>
+
+
+                    <div className="pagination-size">
+
+                        <label htmlFor="itemsPerPage">Rows per page:</label>
+
+                        <select
+
+                            id="itemsPerPage"
+
+                            value={itemsPerPage}
+
+                            onChange={(e) => setItemsPerPage(Number(e.target.value))}
+
+                        >
+
+                            <option value={5}>5</option>
+
+                            <option value={10}>10</option>
+
+                            <option value={20}>20</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div className="pagination-controls">
+
+                        <button
+
+                            type="button"
+
+                            disabled={currentPage === 1}
+
+                            onClick={() => setCurrentPage((page) => page - 1)}
+
+                        >
+
+                            Previous
+
+                        </button>
+
+
+                        <span>Page {currentPage} of {totalPages}</span>
+
+
+                        <button
+
+                            type="button"
+
+                            disabled={currentPage >= totalPages}
+
+                            onClick={() => setCurrentPage((page) => page + 1)}
+
+                        >
+
+                            Next
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            )}
+
 
             {/* Add / Edit Modal */}
             {showModal && (
@@ -441,7 +596,7 @@ function Products() {
                                 </div>
 
                                 <div className="product-form-group">
-                                    <label>Price (₹) *</label>
+                                    <label>Price (â‚¹) *</label>
                                     <input
                                         type="number"
                                         name="price"
