@@ -1,3 +1,4 @@
+
 services:
   mysql:
     image: mysql:8.0
@@ -16,6 +17,9 @@ services:
       start_period: 30s
 
   backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
     image: inventory-backend:day35
     container_name: inventory-backend
     restart: unless-stopped
@@ -33,6 +37,9 @@ services:
         condition: service_healthy
 
   frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
     image: inventory-frontend:day34
     container_name: inventory-frontend
     restart: unless-stopped
