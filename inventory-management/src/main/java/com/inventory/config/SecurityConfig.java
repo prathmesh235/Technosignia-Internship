@@ -44,15 +44,30 @@ public class SecurityConfig {
         CorsConfiguration configuration = new CorsConfiguration();
 
         configuration.setAllowedOrigins(
-            List.of("http://localhost:5173", "http://localhost:3000")
+            List.of(
+                "http://localhost:5173",
+                "http://localhost:3000",
+                "https://inventory-management-dusky-ten.vercel.app"
+            )
         );
 
         configuration.setAllowedMethods(
-            List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS")
+            List.of(
+                "GET",
+                "POST",
+                "PUT",
+                "PATCH",
+                "DELETE",
+                "OPTIONS"
+            )
         );
 
         configuration.setAllowedHeaders(
-            List.of("Authorization", "Content-Type", "Accept")
+            List.of(
+                "Authorization",
+                "Content-Type",
+                "Accept"
+            )
         );
 
         configuration.setAllowCredentials(true);
