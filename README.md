@@ -36,7 +36,7 @@
 
 
 
-## Acknowledgements
+## Acknowledgements.
 
 Thanks to **Technosignia** and my mentor **Ms.Sakshi Suryawanshi** for guidance and support throughout this internship.
 
